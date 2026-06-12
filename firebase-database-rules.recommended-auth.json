@@ -1,0 +1,27 @@
+{
+  "rules": {
+    "ucdc-2026": {
+      ".read": true,
+      ".write": false,
+
+      "events": {
+        ".write": "auth != null && root.child('ucdc-2026/admins').child(auth.uid).val() === true"
+      },
+
+      "members": {
+        ".write": "auth != null && root.child('ucdc-2026/admins').child(auth.uid).val() === true"
+      },
+
+      "attendance": {
+        ".write": "auth != null && root.child('ucdc-2026/admins').child(auth.uid).val() === true"
+      },
+
+      "admins": {
+        "$uid": {
+          ".read": "auth != null && ($uid === auth.uid || root.child('ucdc-2026/admins').child(auth.uid).val() === true)",
+          ".write": false
+        }
+      }
+    }
+  }
+}

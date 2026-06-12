@@ -1,0 +1,28 @@
+{
+  "rules": {
+    "ucdc-2026": {
+      "_comment": "일정과 출석 데이터는 누구나 읽을 수 있고, 수정은 admins/{uid}: true로 등록된 Google 계정만 가능합니다.",
+      ".read": true,
+      ".write": false,
+
+      "events": {
+        ".write": "auth != null && root.child('ucdc-2026/admins').child(auth.uid).val() === true"
+      },
+
+      "members": {
+        ".write": "auth != null && root.child('ucdc-2026/admins').child(auth.uid).val() === true"
+      },
+
+      "attendance": {
+        ".write": "auth != null && root.child('ucdc-2026/admins').child(auth.uid).val() === true"
+      },
+
+      "admins": {
+        "$uid": {
+          ".read": "auth != null && ($uid === auth.uid || root.child('ucdc-2026/admins').child(auth.uid).val() === true)",
+          ".write": false
+        }
+      }
+    }
+  }
+}
